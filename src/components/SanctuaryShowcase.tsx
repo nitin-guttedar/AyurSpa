@@ -3,7 +3,7 @@ import { ShieldCheck, Sparkles, VolumeX, FlameKindling, Users } from 'lucide-rea
 import { MistReveal } from './MistReveal';
 import { AyurSpaLogo } from './AyurSpaLogo';
 
-type GalleryTab = 'real-space' | 'atmosphere' | 'brand-story';
+type GalleryTab = 'therapies' | 'real-space' | 'brand-story';
 
 const WHISPER_PROTOCOLS = [
   {
@@ -24,12 +24,12 @@ const WHISPER_PROTOCOLS = [
   {
     icon: FlameKindling,
     title: 'Warm Oils & Herbal Steam',
-    desc: 'Custom-warmed botanical oils and aromatic eucalyptus steam soothe chilly Kodagu mornings and monsoon travel fatigue.',
+    desc: 'Custom-warmed botanical oils, Coorg coffee scrubs, Elakizhi boluses, and eucalyptus steam soothe mountain travel fatigue.',
   },
 ];
 
 export const SanctuaryShowcase: React.FC = () => {
-  const [tab, setTab] = useState<GalleryTab>('real-space');
+  const [tab, setTab] = useState<GalleryTab>('therapies');
 
   return (
     <section
@@ -48,22 +48,23 @@ export const SanctuaryShowcase: React.FC = () => {
                 <span className="italic text-[#936B30]">Sanctuary</span>
               </h2>
               <p className="mt-3.5 text-base text-[#4A574D] font-light leading-relaxed">
-                Clean timber-framed rooms, brass Kerala lamps, fresh marigold Uruli waters, and
-                couples suites—crafted for quiet rest right opposite Madikeri Fort.
+                Clean timber-framed rooms, brass Kerala lamps, attentive female &amp; male
+                practitioners, and couples suites—crafted for quiet rest right opposite Madikeri
+                Fort.
               </p>
             </div>
 
             <div className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-full bg-white border border-[#0F4A1E]/15 shadow-sm">
               {[
+                { id: 'therapies', label: 'Therapist Care & Apothecary' },
                 { id: 'real-space', label: 'Actual Madikeri Suites' },
-                { id: 'atmosphere', label: 'Ritual Ambience' },
                 { id: 'brand-story', label: 'About & Official Logo' },
               ].map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setTab(t.id as GalleryTab)}
-                  className={`px-4 py-2 rounded-full text-[11px] tracking-[0.16em] uppercase transition-all duration-300 cursor-pointer ${
+                  className={`px-4 py-2 rounded-full text-[11px] tracking-[0.15em] uppercase transition-all duration-300 cursor-pointer ${
                     tab === t.id
                       ? 'bg-[#0F4A1E] text-white font-medium shadow-sm'
                       : 'text-[#4A574D] hover:text-[#0F4A1E]'
@@ -77,6 +78,69 @@ export const SanctuaryShowcase: React.FC = () => {
         </MistReveal>
 
         <div className="mt-10">
+          {tab === 'therapies' && (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+              <MistReveal className="lg:col-span-7">
+                <div className="relative h-full min-h-[340px] sm:min-h-[420px] rounded-3xl overflow-hidden border-[6px] border-white soft-card-depth group">
+                  <img
+                    src="/images/treatment-herbal-back.jpg"
+                    alt="Female Ayurvedic practitioner pressing warm Elakizhi herbal leaf boluses on guest back in sunlit Madikeri sanctuary"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#18211A]/80 via-transparent to-transparent" />
+                  <div className="absolute bottom-6 left-6 right-6 text-white">
+                    <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#E6C687]">
+                      Elakizhi &amp; Full Body Care · ₹2,800
+                    </span>
+                    <p className="mt-1 font-serif text-2xl">
+                      Warm Herbal Leaf Poultices &amp; Skilled Hands
+                    </p>
+                  </div>
+                </div>
+              </MistReveal>
+
+              <MistReveal delayMs={100} className="lg:col-span-5">
+                <div className="grid grid-rows-2 gap-6 h-full">
+                  <div className="relative rounded-3xl overflow-hidden border-[6px] border-white soft-card-depth group min-h-[195px]">
+                    <img
+                      src="/images/apothecary-navarakizhi.jpg"
+                      alt="Herbal poultices, antique brass oil katori bowls, cardamom, turmeric, and Coorg hillside greenery"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#18211A]/75 via-transparent to-transparent" />
+                    <div className="absolute bottom-4 left-5 right-5 text-white">
+                      <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-[#E6C687]">
+                        Botanical Infusions
+                      </span>
+                      <p className="font-serif text-lg">Fresh Coorg Spices &amp; Warm Oils</p>
+                    </div>
+                  </div>
+
+                  <div className="relative rounded-3xl overflow-hidden border-[6px] border-white soft-card-depth group min-h-[195px]">
+                    <img
+                      src="/images/hero-shirodhara.jpg"
+                      alt="Traditional brass Dhara Patra pouring continuous golden Shirodhara oil into stone basin"
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#18211A]/75 via-transparent to-transparent" />
+                    <div className="absolute bottom-4 left-5 right-5 text-white">
+                      <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-[#E6C687]">
+                        Shirodhara · ₹1,500
+                      </span>
+                      <p className="font-serif text-lg">Continuous Warm Third-Eye Oil Pour</p>
+                    </div>
+                  </div>
+                </div>
+              </MistReveal>
+            </div>
+          )}
+
           {tab === 'real-space' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
               <MistReveal>
@@ -84,8 +148,9 @@ export const SanctuaryShowcase: React.FC = () => {
                   <div className="aspect-[4/3] overflow-hidden">
                     <img
                       src="/images/real-entrance.jpg"
-                      alt="Calm reception entrance of Coorg Ayur Spa Madikeri with twin brass Nilavilakku lamps, marigold Uruli bowl, and treatment wall"
+                      alt="Calm reception entrance of Coorg Ayur Spa Madikeri with twin brass Nilavilakku lamps and marigold Uruli bowl"
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -98,8 +163,7 @@ export const SanctuaryShowcase: React.FC = () => {
                     </h3>
                     <p className="mt-2 text-sm text-[#4A574D] font-light leading-relaxed">
                       Our actual reception inside Kodava Samaja Complex—featuring traditional
-                      standing brass lamps, fresh golden marigolds in an Uruli vessel, and our
-                      eleven-ritual treatment menu wall.
+                      standing brass lamps and fresh golden marigolds in an Uruli vessel.
                     </p>
                   </div>
                 </div>
@@ -110,8 +174,9 @@ export const SanctuaryShowcase: React.FC = () => {
                   <div className="aspect-[4/3] overflow-hidden">
                     <img
                       src="/images/real-treatment-room.jpg"
-                      alt="Calm massage room at Coorg Ayur Spa Madikeri prepared with white linens, crimson rose petals, frosted glass partition, and soft bedside lamp"
+                      alt="Calm massage room at Coorg Ayur Spa Madikeri prepared with white linens, crimson rose petals, frosted glass partition, and bedside lamp"
                       loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -123,53 +188,8 @@ export const SanctuaryShowcase: React.FC = () => {
                       Rose-Petal Prepared Treatment Bays
                     </h3>
                     <p className="mt-2 text-sm text-[#4A574D] font-light leading-relaxed">
-                      Private dark-timber bays with frosted amber glass dividers, privacy drapery,
-                      warm bedside lamps, and sanitized massage beds scattered with crimson rose
-                      petals.
-                    </p>
-                  </div>
-                </div>
-              </MistReveal>
-            </div>
-          )}
-
-          {tab === 'atmosphere' && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-              <MistReveal className="lg:col-span-7">
-                <div className="relative h-full min-h-[340px] sm:min-h-[420px] rounded-3xl overflow-hidden border-[6px] border-white soft-card-depth group">
-                  <img
-                    src="/images/sanctuary-suite-uruli.jpg"
-                    alt="Coorg Ayur Spa warm lamp lighting, Uruli flower bowl, frosted divider, and private massage table"
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#18211A]/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-6 left-6 right-6 text-white">
-                    <span className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#E6C687]">
-                      Evening Calm · Private Suites
-                    </span>
-                    <p className="mt-1 font-serif text-2xl">
-                      Soft Bedside Glow &amp; Herbal Tranquility
-                    </p>
-                  </div>
-                </div>
-              </MistReveal>
-
-              <MistReveal delayMs={100} className="lg:col-span-5">
-                <div className="relative h-full min-h-[340px] rounded-3xl overflow-hidden border-[6px] border-white soft-card-depth group">
-                  <img
-                    src="/images/hero-shirodhara.jpg"
-                    alt="Traditional brass Dhara Patra vessel pouring golden Sirodhara oil into stone basin at Coorg Ayur Spa"
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#18211A]/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-6 left-6 right-6 text-white">
-                    <span className="font-mono text-[10px] tracking-[0.24em] uppercase text-[#E6C687]">
-                      Sirodhara Craft · Dhara Patra
-                    </span>
-                    <p className="mt-1 font-serif text-2xl">
-                      Continuous Warm Herbal Oil Stream
+                      Private dark-timber bays with frosted glass dividers, privacy drapery, warm
+                      bedside lamps, and sanitized massage beds scattered with crimson rose petals.
                     </p>
                   </div>
                 </div>
@@ -206,9 +226,9 @@ export const SanctuaryShowcase: React.FC = () => {
                     rest our priority.
                   </p>
                   <p className="text-sm text-[#4A574D] leading-relaxed font-light">
-                    We practice ethical, transparent hospitality with clear pricing, well-trained
-                    practitioners, and pure botanical oils—focusing strictly on stress relief,
-                    muscular ease, and peaceful rejuvenation.
+                    We practice ethical, transparent hospitality with clear pricing (₹700–₹2,800),
+                    well-trained practitioners, and pure botanical oils—focusing strictly on stress
+                    relief, muscular ease, and peaceful rejuvenation.
                   </p>
                 </div>
               </MistReveal>
@@ -216,7 +236,6 @@ export const SanctuaryShowcase: React.FC = () => {
           )}
         </div>
 
-        {/* Sanctuary Protocols Strip */}
         <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {WHISPER_PROTOCOLS.map((item, idx) => {
             const Icon = item.icon;
@@ -227,16 +246,13 @@ export const SanctuaryShowcase: React.FC = () => {
                     <Icon className="w-4 h-4" />
                   </div>
                   <h3 className="mt-4 font-serif text-xl text-[#18211A]">{item.title}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#4A574D]">
-                    {item.desc}
-                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#4A574D]">{item.desc}</p>
                 </div>
               </MistReveal>
             );
           })}
         </div>
 
-        {/* Hygiene & Sanitation Note from PDF Page 5 */}
         <MistReveal delayMs={160}>
           <div className="mt-8 rounded-2xl px-6 py-4 bg-[#E6EFE7] border border-[#0F4A1E]/20 flex flex-wrap items-center justify-between gap-3 text-xs text-[#18211A]">
             <div className="inline-flex items-center gap-2.5 font-medium">

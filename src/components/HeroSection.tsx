@@ -22,7 +22,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       id="hero"
       className="relative min-h-[96svh] flex items-center overflow-hidden bg-gradient-to-b from-[#FAF7F1] via-[#F7F2E8] to-[#F2ECE1] ivory-grain pt-28 pb-20"
     >
-      {/* Delicate Warm Sunlight Glow Accents */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-24 -right-24 w-[520px] h-[520px] rounded-full bg-[#DCE7DD]/55 blur-3xl"
@@ -37,9 +36,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         style={{ opacity: contentOpacity }}
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* Left Sunlit Editorial Column */}
           <div className="lg:col-span-7">
-            {/* Verified Ratings & Landmark Pill */}
             <div className="inline-flex flex-wrap items-center gap-3 px-4 py-1.5 rounded-full bg-white border border-[#0F4A1E]/15 shadow-sm mb-7">
               <span className="inline-flex items-center gap-1.5 text-[10px] tracking-[0.22em] uppercase text-[#0F4A1E] font-medium">
                 <MapPin className="w-3 h-3 text-[#B38846]" />
@@ -52,12 +49,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </span>
             </div>
 
-            {/* Official Botanical Logo Showcase */}
             <div className="mb-5">
               <AyurSpaLogo variant="mark" size="lg" />
             </div>
 
-            {/* SEO-Aligned H1 from PDF Blueprint */}
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-[62px] leading-[1.06] tracking-[-0.01em] text-[#18211A] font-normal">
               Welcome to{' '}
               <span className="text-[#0F4A1E]">Coorg Ayur Spa</span>,
@@ -66,7 +61,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </span>
             </h1>
 
-            {/* Tagline Triad from PDF & Spa Wall */}
             <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tracking-[0.28em] uppercase text-[#0F4A1E] font-medium">
               <span>Relax</span>
               <span className="h-1 w-1 rounded-full bg-[#B38846]" />
@@ -78,14 +72,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#424E45] font-light max-w-xl">
-              Authentic Kerala Ayurvedic massage, warm third-eye{' '}
-              <strong className="font-medium text-[#18211A]">Sirodhara</strong> oil pours,
-              soothing <strong className="font-medium text-[#18211A]">Aromatherapy</strong>,{' '}
-              <strong className="font-medium text-[#18211A]">Navarakizhi</strong> boluses, and
-              eucalyptus steam therapy right in the tranquil heart of Madikeri, Kodagu.
+              Authentic Kerala Ayurvedic massage, golden{' '}
+              <strong className="font-medium text-[#18211A]">Shirodhara</strong> pours (₹1,500),{' '}
+              <strong className="font-medium text-[#18211A]">Coorg Coffee Scrub</strong> (₹2,500),{' '}
+              <strong className="font-medium text-[#18211A]">Elakizhi</strong> leaf boluses
+              (₹2,800), Swedish, Deep Tissue &amp; Aroma therapies right in central Madikeri.
             </p>
 
-            {/* Clear Conversion CTAs per PDF */}
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
@@ -101,13 +94,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={onExploreRituals}
                 className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white hover:bg-[#F2ECE1] border border-[#0F4A1E]/25 text-[#0F4A1E] text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300 shadow-sm cursor-pointer"
               >
-                <span>Explore 11 Treatments</span>
+                <span>View Prices &amp; 12 Therapies</span>
                 <ArrowDownRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </button>
             </div>
 
-            {/* Trust Highlights from PDF */}
             <div className="mt-9 pt-6 border-t border-[#0F4A1E]/12 grid grid-cols-3 gap-4 max-w-lg">
+              <div>
+                <span className="block font-serif text-xl sm:text-2xl text-[#0F4A1E]">
+                  ₹700 – ₹2,800
+                </span>
+                <span className="block text-[10px] tracking-[0.16em] uppercase text-[#4A574D] mt-0.5">
+                  12 Treatments
+                </span>
+              </div>
               <div>
                 <span className="block font-serif text-xl sm:text-2xl text-[#0F4A1E]">
                   8 AM – 8 PM
@@ -124,18 +124,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   Rated 4.5★ Local
                 </span>
               </div>
-              <div>
-                <span className="block font-serif text-xl sm:text-2xl text-[#0F4A1E]">
-                  Solo &amp; Couple
-                </span>
-                <span className="block text-[10px] tracking-[0.16em] uppercase text-[#4A574D] mt-0.5">
-                  Private Suites
-                </span>
-              </div>
             </div>
           </div>
 
-          {/* Right Sunlit Arched Architectural Photograph Frame */}
+          {/* Right Sunlit Arched Frame featuring Female Therapist Care */}
           <div
             className="lg:col-span-5 relative will-change-transform"
             style={{ transform: `translate3d(0, ${-imageParallax * 0.35}px, 0)` }}
@@ -143,24 +135,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="relative rounded-t-[180px] rounded-b-3xl overflow-hidden border-[6px] border-white bg-white soft-card-depth">
               <div className="aspect-[4/5] overflow-hidden">
                 <img
-                  src="/images/apothecary-navarakizhi.jpg"
-                  alt="Warm linen Navarakizhi boluses, antique brass herbal oil bowls, cardamom, turmeric, and misty Coorg greenery at Coorg Ayur Spa Madikeri"
+                  src="/images/treatment-head-massage.jpg"
+                  alt="Indian female Ayurvedic spa practitioner performing gentle head, neck, and shoulder relaxation massage in sunlit suite at Coorg Ayur Spa Madikeri"
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover object-center transition-transform duration-1000 hover:scale-105"
                 />
               </div>
 
-              {/* Sunlit Floating Glass Caption */}
               <div className="p-5 sm:p-6 bg-white/95 backdrop-blur-md border-t border-[#0F4A1E]/10 flex items-center justify-between gap-4">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.22em] uppercase text-[#9A7135]">
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] uppercase text-[#9A7135]">
                     <Sparkles className="w-3 h-3" />
-                    Kodagu Botanical Apothecary
+                    Trained Kerala Practitioners
                   </span>
                   <p className="mt-1 font-serif text-lg sm:text-xl text-[#18211A]">
-                    Warm Oils, Steam &amp; Misty Calm
+                    Gentle Head, Body &amp; Herbal Care
                   </p>
                 </div>
-                <span className="shrink-0 px-3 py-1 rounded-full bg-[#DCE7DD]/70 text-[#0F4A1E] text-[10px] tracking-[0.18em] uppercase font-medium">
+                <span className="shrink-0 px-3 py-1 rounded-full bg-[#DCE7DD]/70 text-[#0F4A1E] text-[10px] tracking-[0.16em] uppercase font-medium">
                   Madikeri
                 </span>
               </div>
@@ -169,7 +162,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
       </div>
 
-      {/* Bottom Pour Scroll Cue */}
       <button
         type="button"
         onClick={() =>

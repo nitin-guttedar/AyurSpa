@@ -134,10 +134,16 @@ export const UruliPondCanvas: React.FC<UruliPondCanvasProps> = ({ scrollProgress
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let rafId = 0;
     let frame = 0;
+    let hasRenderedInitial = false;
 
     disturbAt(0.5, 0.5, 70, 4);
 
     const renderLoop = () => {
+      if (!sim.isVisible && hasRenderedInitial) {
+        rafId = requestAnimationFrame(renderLoop);
+        return;
+      }
+      hasRenderedInitial = true;
       frame++;
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);

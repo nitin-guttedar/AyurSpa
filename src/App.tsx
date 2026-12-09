@@ -22,7 +22,23 @@ export function App() {
   const [scrollVelocity, setScrollVelocity] = useState(0);
   const [activeSection, setActiveSection] = useState('hero');
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [externalModalOpen, setExternalModalOpen] = useState(false);
   const [selectedTreatmentId, setSelectedTreatmentId] = useState<string | undefined>(undefined);
+
+  const isAnyModalOpen = bookingOpen || externalModalOpen;
+
+  // Freeze Lenis smooth scroll & document body scroll whenever any modal/drawer is open
+  useEffect(() => {
+    if (isAnyModalOpen) {
+      lenisRef.current?.stop();
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      lenisRef.current?.start();
+    }
+  }, [isAnyModalOpen]);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -104,7 +120,6 @@ export function App() {
         activeSection={activeSection}
       />
 
-      {/* Light-Theme Shirodhara Golden Oil Pour Scroll Spine */}
       <ShirodharaPourSpine
         scrollProgress={scrollProgress}
         scrollVelocity={scrollVelocity}
@@ -113,19 +128,16 @@ export function App() {
       />
 
       <main>
-        {/* 01 · Hero Arrival */}
         <HeroSection
           scrollProgress={scrollProgress}
           onExploreRituals={() => handleNavigate('rituals')}
           onOpenBooking={() => handleOpenBooking()}
         />
 
-        {/* Golden Pour Thread entering the Sunlit Uruli Courtyard */}
         <div className="bg-gradient-to-b from-[#F2ECE1] to-[#FAF7F1]">
           <ShirodharaThreadDivider label="The Pour Meets Still Water" />
         </div>
 
-        {/* 02 · Sunlit Uruli Pond Ripple & About Section */}
         <section
           id="uruli-pond"
           className="relative py-20 sm:py-26 bg-[#FAF7F1] text-[#18211A] overflow-hidden ivory-grain"
@@ -171,7 +183,6 @@ export function App() {
                 </div>
               </div>
 
-              {/* Interactive Sunlit Uruli Pond Canvas */}
               <div className="lg:col-span-7">
                 <MistReveal delayMs={130}>
                   <UruliPondCanvas scrollProgress={scrollProgress} />
@@ -182,24 +193,26 @@ export function App() {
         </section>
 
         <div className="bg-gradient-to-b from-[#FAF7F1] to-[#F2ECE1]">
-          <ShirodharaThreadDivider label="Eleven Authentic Treatments" />
+          <ShirodharaThreadDivider label="Twelve Official Treatments" />
         </div>
 
-        {/* 03 · Complete 11-Treatment Menu */}
         <TreatmentMenu onReserveTreatment={handleReserveTreatment} />
 
         <div className="bg-gradient-to-b from-[#F2ECE1] to-[#FAF7F1]">
           <ShirodharaThreadDivider label="Inside Madikeri Sanctuary" />
         </div>
 
-        {/* 04 · Sanctuary Gallery & Protocols */}
         <SanctuaryShowcase />
 
-        {/* 05 · Coorg Wellness Journal & FAQs */}
-        <JournalAndFaq onReserveRitualId={(id) => handleOpenBooking(id)} />
+        <JournalAndFaq
+          onReserveRitualId={(id) => handleOpenBooking(id)}
+          onModalStateChange={setExternalModalOpen}
+        />
 
-        {/* 06 · Guest Reviews, NAP Contact & Madikeri Coordinates */}
-        <LocationFooter onOpenBooking={() => handleOpenBooking()} />
+        <LocationFooter
+          onOpenBooking={() => handleOpenBooking()}
+          onModalStateChange={setExternalModalOpen}
+        />
       </main>
 
       <BookingDrawer

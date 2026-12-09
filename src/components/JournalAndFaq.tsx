@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { BookOpen, ChevronDown, ArrowUpRight, X } from 'lucide-react';
 import {
-  ELEVEN_TREATMENTS,
+  OFFICIAL_TREATMENTS,
   JournalArticle,
   SPA_FAQS,
   WELLNESS_JOURNAL,
@@ -10,14 +10,28 @@ import { MistReveal } from './MistReveal';
 
 interface JournalAndFaqProps {
   onReserveRitualId: (id: string) => void;
+  onModalStateChange?: (open: boolean) => void;
 }
 
-export const JournalAndFaq: React.FC<JournalAndFaqProps> = ({ onReserveRitualId }) => {
+export const JournalAndFaq: React.FC<JournalAndFaqProps> = ({
+  onReserveRitualId,
+  onModalStateChange,
+}) => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [activeArticle, setActiveArticle] = useState<JournalArticle | null>(null);
 
+  const openArticle = (article: JournalArticle) => {
+    setActiveArticle(article);
+    onModalStateChange?.(true);
+  };
+
+  const closeArticle = () => {
+    setActiveArticle(null);
+    onModalStateChange?.(false);
+  };
+
   const recommendedTreatment = activeArticle
-    ? ELEVEN_TREATMENTS.find((t) => t.id === activeArticle.recommendedRitualId)
+    ? OFFICIAL_TREATMENTS.find((t) => t.id === activeArticle.recommendedRitualId)
     : undefined;
 
   return (
@@ -26,7 +40,6 @@ export const JournalAndFaq: React.FC<JournalAndFaqProps> = ({ onReserveRitualId 
       className="relative py-24 sm:py-28 bg-[#F2ECE1] text-[#18211A] border-t border-[#0F4A1E]/10"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:pl-24">
-        {/* Coorg Wellness Journal (Local SEO Content Cluster) */}
         <MistReveal>
           <div className="max-w-2xl pb-10 border-b border-[#0F4A1E]/12">
             <span className="font-mono text-[10px] tracking-[0.32em] uppercase text-[#0F4A1E] font-medium">
@@ -37,8 +50,8 @@ export const JournalAndFaq: React.FC<JournalAndFaqProps> = ({ onReserveRitualId 
               <span className="italic text-[#936B30]">Kodagu Herbs &amp; Stillness</span>
             </h2>
             <p className="mt-3 text-base text-[#4A574D] font-light leading-relaxed">
-              Travel itineraries around Madikeri Fort and Raja’s Seat, seasonal monsoon steam tips,
-              and helpful guides before your first Ayurvedic spa session.
+              Travel itineraries around Madikeri Fort and Raja’s Seat, coffee scrub &amp; Elakizhi
+              monsoon tips, and helpful guides before your first spa visit.
             </p>
           </div>
         </MistReveal>
@@ -47,7 +60,7 @@ export const JournalAndFaq: React.FC<JournalAndFaqProps> = ({ onReserveRitualId 
           {WELLNESS_JOURNAL.map((article, idx) => (
             <MistReveal key={article.id} delayMs={idx * 65}>
               <article
-                onClick={() => setActiveArticle(article)}
+                onClick={() => openArticle(article)}
                 className="h-full rounded-2xl p-6 bg-white border border-[#0F4A1E]/10 hover:border-[#0F4A1E]/40 transition-all duration-300 soft-card-depth flex flex-col justify-between cursor-pointer group"
               >
                 <div>
@@ -73,7 +86,6 @@ export const JournalAndFaq: React.FC<JournalAndFaqProps> = ({ onReserveRitualId 
           ))}
         </div>
 
-        {/* Guest FAQs Accordion */}
         <MistReveal delayMs={120}>
           <div className="mt-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5">
@@ -86,7 +98,8 @@ export const JournalAndFaq: React.FC<JournalAndFaqProps> = ({ onReserveRitualId 
               </h3>
               <p className="mt-3 text-sm text-[#4A574D] leading-relaxed font-light">
                 Everything first-time and returning guests ask before visiting our Madikeri Fort
-                sanctuary—from oil customization and attire to couples suites.
+                sanctuary—from choosing between Cream, Olive Oil, Swedish, or Deep Tissue to couples
+                suites.
               </p>
             </div>
 
@@ -126,18 +139,23 @@ export const JournalAndFaq: React.FC<JournalAndFaqProps> = ({ onReserveRitualId 
         </MistReveal>
       </div>
 
-      {/* Article Reader Modal */}
       {activeArticle && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#18211A]/50 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label={activeArticle.title}
+          onWheel={(e) => e.stopPropagation()}
+          onTouchMove={(e) => e.stopPropagation()}
         >
-          <div className="relative w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-3xl bg-[#FAF7F1] border border-[#0F4A1E]/15 p-7 sm:p-10 shadow-2xl text-[#18211A]">
+          <div
+            data-lenis-prevent="true"
+            className="relative w-full max-w-2xl max-h-[85dvh] overflow-y-auto overscroll-contain rounded-3xl bg-[#FAF7F1] border border-[#0F4A1E]/15 p-7 sm:p-10 shadow-2xl text-[#18211A]"
+            style={{ WebkitOverflowScrolling: 'touch', overscrollBehavior: 'contain' }}
+          >
             <button
               type="button"
-              onClick={() => setActiveArticle(null)}
+              onClick={closeArticle}
               className="absolute top-5 right-5 p-2 rounded-full bg-white border border-[#0F4A1E]/15 text-[#0F4A1E] hover:bg-[#0F4A1E] hover:text-white transition-colors cursor-pointer"
               aria-label="Close article"
             >
@@ -164,14 +182,15 @@ export const JournalAndFaq: React.FC<JournalAndFaqProps> = ({ onReserveRitualId 
                     Recommended Sanctuary Ritual
                   </span>
                   <p className="font-serif text-xl text-[#18211A]">
-                    {recommendedTreatment.name} ({recommendedTreatment.duration})
+                    {recommendedTreatment.name} ({recommendedTreatment.duration} ·{' '}
+                    {recommendedTreatment.priceFormatted})
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => {
                     const id = recommendedTreatment.id;
-                    setActiveArticle(null);
+                    closeArticle();
                     onReserveRitualId(id);
                   }}
                   className="px-5 py-2.5 rounded-full bg-[#0F4A1E] text-white text-xs tracking-[0.18em] uppercase font-medium hover:bg-[#195E2A] transition-colors cursor-pointer shrink-0"

@@ -8,6 +8,7 @@ import {
   Star,
   Compass,
   Send,
+  Mail,
   X,
 } from 'lucide-react';
 import { GUEST_REFLECTIONS, SPA_CONTACT } from '../data/spaContent';
@@ -16,16 +17,25 @@ import { MistReveal } from './MistReveal';
 
 interface LocationFooterProps {
   onOpenBooking: () => void;
+  onModalStateChange?: (open: boolean) => void;
 }
 
 type PolicyModalType = 'privacy' | 'terms' | 'cancellation' | null;
 
-export const LocationFooter: React.FC<LocationFooterProps> = ({ onOpenBooking }) => {
+export const LocationFooter: React.FC<LocationFooterProps> = ({
+  onOpenBooking,
+  onModalStateChange,
+}) => {
   const [contactName, setContactName] = useState('');
   const [contactPhone, setContactPhone] = useState('');
   const [contactMsg, setContactMsg] = useState('');
   const [sentNotice, setSentNotice] = useState(false);
   const [policyModal, setPolicyModal] = useState<PolicyModalType>(null);
+
+  const openPolicy = (type: PolicyModalType) => {
+    setPolicyModal(type);
+    onModalStateChange?.(Boolean(type));
+  };
 
   const handleQuickInquiry = (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,7 +62,6 @@ export const LocationFooter: React.FC<LocationFooterProps> = ({ onOpenBooking })
       className="relative pt-24 pb-14 bg-[#FAF7F1] text-[#18211A] border-t border-[#0F4A1E]/12 ivory-grain"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:pl-24">
-        {/* Guest Reflections & Dual Verified Ratings */}
         <MistReveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#0F4A1E]/12">
             <div>
@@ -107,11 +116,9 @@ export const LocationFooter: React.FC<LocationFooterProps> = ({ onOpenBooking })
           ))}
         </div>
 
-        {/* Contact Us, NAP & Quick Booking Panel */}
         <MistReveal delayMs={100}>
           <div className="mt-16 rounded-3xl overflow-hidden border border-[#0F4A1E]/15 bg-white soft-card-depth">
             <div className="grid grid-cols-1 lg:grid-cols-12">
-              {/* Left NAP & Quick Contact Form */}
               <div className="lg:col-span-6 p-8 sm:p-11 flex flex-col justify-between">
                 <div>
                   <span className="font-mono text-[10px] tracking-[0.28em] uppercase text-[#9A7135]">
@@ -122,8 +129,8 @@ export const LocationFooter: React.FC<LocationFooterProps> = ({ onOpenBooking })
                     <span className="italic text-[#0F4A1E]">Kodava Samaja Complex</span>
                   </h3>
                   <p className="mt-2 text-sm text-[#4A574D] font-light leading-relaxed">
-                    Located on Main Road directly opposite Madikeri Fort. Call, send a quick
-                    message below, or chat directly via WhatsApp for immediate slot confirmation.
+                    Located on Main Road directly opposite Madikeri Fort. Call, email, or chat on
+                    WhatsApp for instant slot confirmation.
                   </p>
 
                   <dl className="mt-6 space-y-4 text-sm">
@@ -147,20 +154,37 @@ export const LocationFooter: React.FC<LocationFooterProps> = ({ onOpenBooking })
                       <Phone className="w-4 h-4 text-[#0F4A1E] mt-1 shrink-0" />
                       <div>
                         <dt className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#9A7135]">
-                          Phone &amp; WhatsApp
+                          WhatsApp &amp; Landline
                         </dt>
                         <dd className="mt-0.5 flex flex-wrap items-center gap-x-5 gap-y-1">
                           <a
                             href={SPA_CONTACT.phoneMobileHref}
                             className="text-[#0F4A1E] font-semibold hover:underline"
                           >
-                            Mob: {SPA_CONTACT.phoneMobileDisplay}
+                            WhatsApp / Mob: {SPA_CONTACT.phoneMobileRaw}
                           </a>
                           <a
                             href={SPA_CONTACT.phoneLandlineHref}
-                            className="text-[#4A574D] hover:text-[#0F4A1E]"
+                            className="text-[#4A574D] hover:text-[#0F4A1E] font-medium"
                           >
-                            Ph: {SPA_CONTACT.phoneLandline}
+                            Landline: {SPA_CONTACT.phoneLandline}
+                          </a>
+                        </dd>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <Mail className="w-4 h-4 text-[#0F4A1E] mt-1 shrink-0" />
+                      <div>
+                        <dt className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#9A7135]">
+                          Email
+                        </dt>
+                        <dd className="mt-0.5">
+                          <a
+                            href={SPA_CONTACT.emailHref}
+                            className="text-[#0F4A1E] font-medium hover:underline"
+                          >
+                            {SPA_CONTACT.email}
                           </a>
                         </dd>
                       </div>
@@ -177,8 +201,10 @@ export const LocationFooter: React.FC<LocationFooterProps> = ({ onOpenBooking })
                     </div>
                   </dl>
 
-                  {/* Simple Quick Contact Inquiry Form per PDF Page 4 */}
-                  <form onSubmit={handleQuickInquiry} className="mt-7 pt-6 border-t border-[#0F4A1E]/10 space-y-3">
+                  <form
+                    onSubmit={handleQuickInquiry}
+                    className="mt-7 pt-6 border-t border-[#0F4A1E]/10 space-y-3"
+                  >
                     <span className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4A1E]">
                       Quick Message / Callback Request
                     </span>
@@ -218,14 +244,13 @@ export const LocationFooter: React.FC<LocationFooterProps> = ({ onOpenBooking })
                     </div>
                     {sentNotice && (
                       <p className="text-xs text-[#0F4A1E] font-medium">
-                        Opening WhatsApp concierge desk for {SPA_CONTACT.phoneMobileDisplay}...
+                        Opening WhatsApp concierge desk for {SPA_CONTACT.phoneMobileRaw}...
                       </p>
                     )}
                   </form>
                 </div>
               </div>
 
-              {/* Right Sunlit Map & Landmarks Column */}
               <div className="lg:col-span-6 relative min-h-[380px] bg-[#E8EFE9] border-t lg:border-t-0 lg:border-l border-[#0F4A1E]/10 p-8 sm:p-10 flex flex-col justify-between overflow-hidden">
                 <div
                   aria-hidden="true"
@@ -247,7 +272,6 @@ export const LocationFooter: React.FC<LocationFooterProps> = ({ onOpenBooking })
                   </span>
                 </div>
 
-                {/* Central Pin Target featuring Official Logo */}
                 <div className="relative z-10 my-8 flex flex-col items-center justify-center text-center">
                   <div className="relative flex items-center justify-center">
                     <span className="absolute h-28 w-28 rounded-full border border-[#0F4A1E]/25 animate-ping" />
@@ -311,51 +335,67 @@ export const LocationFooter: React.FC<LocationFooterProps> = ({ onOpenBooking })
           </div>
         </MistReveal>
 
-        {/* Clean Light Footer with Policy Links per PDF Page 5 */}
         <footer className="mt-14 pt-8 border-t border-[#0F4A1E]/12 flex flex-col md:flex-row items-center justify-between gap-6 text-xs text-[#4A574D]">
           <AyurSpaLogo variant="horizontal" size="sm" />
 
           <div className="flex flex-wrap items-center justify-center gap-5 text-[11px]">
             <button
               type="button"
-              onClick={() => setPolicyModal('privacy')}
+              onClick={() => openPolicy('privacy')}
               className="hover:text-[#0F4A1E] underline-offset-4 hover:underline cursor-pointer"
             >
               Privacy Policy
             </button>
             <button
               type="button"
-              onClick={() => setPolicyModal('terms')}
+              onClick={() => openPolicy('terms')}
               className="hover:text-[#0F4A1E] underline-offset-4 hover:underline cursor-pointer"
             >
               Terms of Service
             </button>
             <button
               type="button"
-              onClick={() => setPolicyModal('cancellation')}
+              onClick={() => openPolicy('cancellation')}
               className="hover:text-[#0F4A1E] underline-offset-4 hover:underline cursor-pointer"
             >
               Cancellation &amp; Spa Etiquette
             </button>
           </div>
 
-          <p className="text-[11px] text-center md:text-right">
-            © {new Date().getFullYear()} Coorg Ayur Spa · Kodava Samaja Complex, Madikeri 571201
-          </p>
+          <div className="text-[11px] text-center md:text-right space-y-1">
+            <p>
+              © {new Date().getFullYear()} Coorg Ayur Spa · {SPA_CONTACT.email}
+            </p>
+            <p className="text-[#5B675E]">
+              Designed and developed by{' '}
+              <a
+                href="https://www.damadigitalanalytics.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[#0F4A1E] hover:text-[#936B30] underline underline-offset-4 transition-colors"
+              >
+                Dama Digitals
+              </a>
+            </p>
+          </div>
         </footer>
       </div>
 
-      {/* Policy Modal */}
       {policyModal && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#18211A]/50 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
+          onWheel={(e) => e.stopPropagation()}
+          onTouchMove={(e) => e.stopPropagation()}
         >
-          <div className="relative w-full max-w-lg rounded-3xl bg-[#FAF7F1] border border-[#0F4A1E]/15 p-7 shadow-2xl text-[#18211A]">
+          <div
+            data-lenis-prevent="true"
+            className="relative w-full max-w-lg max-h-[85dvh] overflow-y-auto overscroll-contain rounded-3xl bg-[#FAF7F1] border border-[#0F4A1E]/15 p-7 shadow-2xl text-[#18211A]"
+          >
             <button
               type="button"
-              onClick={() => setPolicyModal(null)}
+              onClick={() => openPolicy(null)}
               className="absolute top-4 right-4 p-2 rounded-full bg-white border border-[#0F4A1E]/15 text-[#0F4A1E] cursor-pointer"
               aria-label="Close policy dialog"
             >
@@ -373,11 +413,11 @@ export const LocationFooter: React.FC<LocationFooterProps> = ({ onOpenBooking })
             </h4>
             <p className="mt-3 text-sm text-[#424E45] leading-relaxed">
               {policyModal === 'privacy' &&
-                'Booking inquiries submitted through this site open directly in WhatsApp or your phone dialer; no personal health details or payment card numbers are stored in this browser.'}
+                `Booking inquiries submitted through this site open directly in WhatsApp (7848986262), your email client (${SPA_CONTACT.email}), or phone dialer (08272295919); no personal health details or payment card numbers are stored in this browser.`}
               {policyModal === 'terms' &&
                 `${SPA_CONTACT.relaxationDisclaimer} Walk-ins and advance appointments are served daily between 8:00 AM and 8:00 PM subject to suite availability.`}
               {policyModal === 'cancellation' &&
-                'Please notify our reception desk (+91-7848986262 or 08272 295919) at least 2 hours prior if you wish to reschedule or cancel your reserved time window. Late arrivals may receive a shortened treatment time so subsequent guests stay on schedule.'}
+                `Please notify our reception desk (WhatsApp ${SPA_CONTACT.phoneMobileRaw}, landline ${SPA_CONTACT.phoneLandline}, or ${SPA_CONTACT.email}) at least 2 hours prior if you wish to reschedule or cancel your reserved time window.`}
             </p>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { X, MessageCircle, Phone, Check, Sparkles } from 'lucide-react';
-import { ELEVEN_TREATMENTS, SPA_CONTACT } from '../data/spaContent';
+import { X, MessageCircle, Phone, Check, Sparkles, Mail } from 'lucide-react';
+import { OFFICIAL_TREATMENTS, SPA_CONTACT } from '../data/spaContent';
 import { AyurSpaLogo } from './AyurSpaLogo';
 
 interface BookingDrawerProps {
@@ -15,7 +15,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
   onClose,
 }) => {
   const [treatmentId, setTreatmentId] = useState(
-    initialTreatmentId || ELEVEN_TREATMENTS[0].id
+    initialTreatmentId || OFFICIAL_TREATMENTS[0].id
   );
   const [suiteType, setSuiteType] = useState<'Solo Suite' | 'Couples Twin Suite'>('Solo Suite');
   const [pressure, setPressure] = useState<'Whisper Soft' | 'Balanced' | 'Deep Grounding'>(
@@ -45,12 +45,12 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
   if (!isOpen) return null;
 
   const selectedTreatment =
-    ELEVEN_TREATMENTS.find((t) => t.id === treatmentId) ?? ELEVEN_TREATMENTS[0];
+    OFFICIAL_TREATMENTS.find((t) => t.id === treatmentId) ?? OFFICIAL_TREATMENTS[0];
 
   const summaryMessage = [
     `Namaste Coorg Ayur Spa (Madikeri),`,
     `I would like to book an appointment:`,
-    `• Treatment: ${selectedTreatment.name} (${selectedTreatment.duration})`,
+    `• Treatment: ${selectedTreatment.name} (${selectedTreatment.duration} · ${selectedTreatment.priceFormatted})`,
     `• Suite: ${suiteType}`,
     `• Preferred Pressure: ${pressure}`,
     preferredDate ? `• Date: ${preferredDate}` : `• Date: Today / Flexible`,
@@ -62,6 +62,9 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
     .join('\n');
 
   const whatsappHref = `${SPA_CONTACT.whatsappBase}?text=${encodeURIComponent(summaryMessage)}`;
+  const emailHref = `mailto:${SPA_CONTACT.email}?subject=${encodeURIComponent(
+    `Spa Appointment Request — ${selectedTreatment.name}`
+  )}&body=${encodeURIComponent(summaryMessage)}`;
 
   const handleCopy = async () => {
     try {
@@ -79,13 +82,20 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Reserve an Appointment at Coorg Ayur Spa"
+      onWheel={(e) => e.stopPropagation()}
+      onTouchMove={(e) => e.stopPropagation()}
     >
       <div
         onClick={onClose}
         className="fixed inset-0 bg-[#18211A]/45 backdrop-blur-sm transition-opacity"
       />
 
-      <div className="relative z-10 w-full max-w-lg h-full overflow-y-auto bg-[#FAF7F1] border-l border-[#0F4A1E]/15 text-[#18211A] p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+      {/* data-lenis-prevent + overscroll-contain ensure drawer scrolls cleanly instead of page background */}
+      <div
+        data-lenis-prevent="true"
+        className="relative z-10 w-full max-w-lg h-[100dvh] max-h-[100dvh] overflow-y-auto overscroll-contain bg-[#FAF7F1] border-l border-[#0F4A1E]/15 text-[#18211A] p-6 sm:p-8 flex flex-col justify-between shadow-2xl"
+        style={{ WebkitOverflowScrolling: 'touch', overscrollBehavior: 'contain' }}
+      >
         <div>
           <div className="flex items-center justify-between pb-4 border-b border-[#0F4A1E]/12">
             <AyurSpaLogo variant="horizontal" size="sm" />
@@ -99,7 +109,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
             </button>
           </div>
 
-          <div className="mt-6">
+          <div className="mt-5">
             <span className="font-mono text-[10px] tracking-[0.26em] uppercase text-[#9A7135]">
               Kodava Samaja Complex · 8 AM – 8 PM Daily
             </span>
@@ -107,13 +117,33 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
               Book Your <span className="italic text-[#0F4A1E]">Sanctuary Session</span>
             </h2>
             <p className="mt-1.5 text-xs text-[#4A574D] leading-relaxed">
-              Send your preferred ritual directly to our Madikeri reception via WhatsApp or call to
-              confirm suite availability.
+              Send your selected treatment directly to our Madikeri reception via WhatsApp, email,
+              or landline call.
             </p>
           </div>
 
+          {/* Selected Rate Pill */}
+          <div className="mt-4 rounded-2xl bg-white border border-[#0F4A1E]/15 p-3.5 flex items-center justify-between gap-3">
+            <div>
+              <span className="block font-mono text-[9px] tracking-[0.2em] uppercase text-[#9A7135]">
+                Selected Treatment
+              </span>
+              <span className="font-serif text-lg text-[#18211A] leading-tight">
+                {selectedTreatment.name}
+              </span>
+            </div>
+            <div className="text-right shrink-0">
+              <span className="block font-serif text-xl font-semibold text-[#0F4A1E]">
+                {selectedTreatment.priceFormatted}
+              </span>
+              <span className="block font-mono text-[10px] text-[#4A574D]">
+                {selectedTreatment.duration}
+              </span>
+            </div>
+          </div>
+
           <form
-            className="mt-6 space-y-5"
+            className="mt-5 space-y-4"
             onSubmit={(e) => {
               e.preventDefault();
               window.open(whatsappHref, '_blank', 'noopener,noreferrer');
@@ -122,7 +152,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
             <div>
               <label
                 htmlFor="ritual-select"
-                className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4A1E] font-medium mb-2"
+                className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4A1E] font-medium mb-1.5"
               >
                 Select Treatment
               </label>
@@ -132,16 +162,16 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                 onChange={(e) => setTreatmentId(e.target.value)}
                 className="w-full rounded-xl bg-white border border-[#0F4A1E]/18 focus:border-[#0F4A1E] px-4 py-3 text-sm text-[#18211A] outline-none shadow-sm"
               >
-                {ELEVEN_TREATMENTS.map((t) => (
+                {OFFICIAL_TREATMENTS.map((t) => (
                   <option key={t.id} value={t.id}>
-                    {t.number} · {t.name} ({t.duration})
+                    {t.number} · {t.name} ({t.duration}) — {t.priceFormatted}
                   </option>
                 ))}
               </select>
             </div>
 
             <div>
-              <span className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4A1E] font-medium mb-2">
+              <span className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4A1E] font-medium mb-1.5">
                 Suite Preference
               </span>
               <div className="grid grid-cols-2 gap-2.5">
@@ -163,7 +193,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
             </div>
 
             <div>
-              <span className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4A1E] font-medium mb-2">
+              <span className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4A1E] font-medium mb-1.5">
                 Preferred Pressure
               </span>
               <div className="grid grid-cols-3 gap-2">
@@ -188,7 +218,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
               <div>
                 <label
                   htmlFor="booking-date"
-                  className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4A1E] font-medium mb-2"
+                  className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4A1E] font-medium mb-1.5"
                 >
                   Preferred Date
                 </label>
@@ -203,7 +233,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
               <div>
                 <label
                   htmlFor="booking-window"
-                  className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4A1E] font-medium mb-2"
+                  className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4A1E] font-medium mb-1.5"
                 >
                   Time Window
                 </label>
@@ -221,7 +251,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-3">
+            <div className="grid grid-cols-1 gap-2.5">
               <input
                 type="text"
                 placeholder="Your Name (optional)"
@@ -231,7 +261,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
               />
               <textarea
                 rows={2}
-                placeholder="Focus areas or notes (e.g., shoulder focus, steam bath add-on)"
+                placeholder="Focus areas or requests (e.g., shoulder knots, extra warmth)"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 className="w-full rounded-xl bg-white border border-[#0F4A1E]/18 focus:border-[#0F4A1E] px-4 py-2.5 text-sm text-[#18211A] placeholder:text-[#78837A] outline-none resize-none"
@@ -241,34 +271,41 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
             <div className="pt-2 space-y-2.5">
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#0F4A1E] hover:bg-[#195E2A] text-white text-xs tracking-[0.2em] uppercase font-semibold transition-colors cursor-pointer shadow-md"
+                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-[#0F4A1E] hover:bg-[#195E2A] text-white text-xs tracking-[0.18em] uppercase font-semibold transition-colors cursor-pointer shadow-md"
               >
                 <MessageCircle className="w-4 h-4" />
-                Send via WhatsApp ({SPA_CONTACT.phoneMobileDisplay})
+                Book on WhatsApp ({SPA_CONTACT.phoneMobileRaw})
               </button>
 
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-3 gap-2">
                 <a
                   href={SPA_CONTACT.phoneLandlineHref}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#0F4A1E]/20 hover:border-[#0F4A1E] text-xs text-[#0F4A1E] font-medium transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-white border border-[#0F4A1E]/20 hover:border-[#0F4A1E] text-[11px] text-[#0F4A1E] font-medium transition-colors"
                 >
-                  <Phone className="w-3.5 h-3.5" />
-                  {SPA_CONTACT.phoneLandline}
+                  <Phone className="w-3.5 h-3.5 shrink-0" />
+                  <span className="truncate">{SPA_CONTACT.phoneLandlineDisplay}</span>
+                </a>
+                <a
+                  href={emailHref}
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-white border border-[#0F4A1E]/20 hover:border-[#0F4A1E] text-[11px] text-[#0F4A1E] font-medium transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5 shrink-0" />
+                  <span>Gmail</span>
                 </a>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#0F4A1E]/20 hover:border-[#0F4A1E] text-xs text-[#0F4A1E] font-medium transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-white border border-[#0F4A1E]/20 hover:border-[#0F4A1E] text-[11px] text-[#0F4A1E] font-medium transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5" />
-                      Copied Note
+                      <Check className="w-3.5 h-3.5 shrink-0" />
+                      <span>Copied</span>
                     </>
                   ) : (
                     <>
-                      <Sparkles className="w-3.5 h-3.5 text-[#9A7135]" />
-                      Copy Summary
+                      <Sparkles className="w-3.5 h-3.5 text-[#9A7135] shrink-0" />
+                      <span>Copy</span>
                     </>
                   )}
                 </button>
@@ -278,7 +315,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
         </div>
 
         <p className="mt-6 pt-4 border-t border-[#0F4A1E]/10 text-[11px] text-[#5B675E] text-center">
-          Opp. Madikeri Fort · Kodava Samaja Complex · Madikeri 571201
+          {SPA_CONTACT.email} · Ph: {SPA_CONTACT.phoneLandline} · Mob: {SPA_CONTACT.phoneMobileRaw}
         </p>
       </div>
     </div>
