@@ -10,7 +10,8 @@ interface NavbarProps {
 }
 
 const NAV_LINKS = [
-  { id: 'uruli-pond', label: 'About & Pond' },
+  { id: 'hero', label: 'Home' },
+  { id: 'about', label: 'About' },
   { id: 'rituals', label: 'Treatments' },
   { id: 'sanctuary', label: 'Gallery' },
   { id: 'journal', label: 'Journal & FAQ' },

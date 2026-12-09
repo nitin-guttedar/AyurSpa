@@ -7,7 +7,6 @@ import {
   ShirodharaPourSpine,
   ShirodharaThreadDivider,
 } from './components/ShirodharaPourSpine';
-import { UruliPondCanvas } from './components/UruliPondCanvas';
 import { TreatmentMenu } from './components/TreatmentMenu';
 import { SanctuaryShowcase } from './components/SanctuaryShowcase';
 import { JournalAndFaq } from './components/JournalAndFaq';
@@ -135,30 +134,29 @@ export function App() {
         />
 
         <div className="bg-gradient-to-b from-[#F2ECE1] to-[#FAF7F1]">
-          <ShirodharaThreadDivider label="The Pour Meets Still Water" />
+          <ShirodharaThreadDivider label="Traditional Kerala Calm" />
         </div>
 
         <section
-          id="uruli-pond"
+          id="about"
           className="relative py-20 sm:py-26 bg-[#FAF7F1] text-[#18211A] overflow-hidden ivory-grain"
         >
           <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:pl-24">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-6">
                 <MistReveal>
                   <span className="font-mono text-[10px] tracking-[0.32em] uppercase text-[#0F4A1E] font-medium">
-                    02 · Uruli Stillness &amp; About Us
+                    02 · About Coorg Ayur Spa
                   </span>
                   <h2 className="mt-3 font-serif text-4xl sm:text-5xl font-normal leading-[1.08] text-[#18211A]">
-                    A Living Thread of{' '}
-                    <span className="italic text-[#936B30]">Warm Herbal Calm</span>
+                    Traditional Ayurveda in{' '}
+                    <span className="italic text-[#936B30]">Madikeri’s Mist</span>
                   </h2>
                   <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#424E45] font-light">
-                    Just as warm herbal oil flows smoothly from our brass{' '}
-                    <em className="text-[#0F4A1E]">Dhara Patra</em> into tranquil courtyard waters,
-                    your scroll guides golden drops directly into this sunlit{' '}
-                    <em className="text-[#0F4A1E]">Uruli</em> basin. Glide or tap the water to
-                    experience calm stillness before choosing your session.
+                    Situated right across from historic Madikeri Fort at Kodava Samaja Complex,
+                    Coorg Ayur Spa brings calm Kerala bodywork, warm herbal oils, aromatic Coorg
+                    coffee scrubs, and soothing steam therapy to travelers and residents seeking
+                    unhurried rest.
                   </p>
                 </MistReveal>
 
@@ -183,9 +181,32 @@ export function App() {
                 </div>
               </div>
 
-              <div className="lg:col-span-7">
+              <div className="lg:col-span-6">
                 <MistReveal delayMs={130}>
-                  <UruliPondCanvas scrollProgress={scrollProgress} />
+                  <div className="rounded-3xl overflow-hidden border-[6px] border-white bg-white soft-card-depth">
+                    <div className="aspect-[4/3] overflow-hidden">
+                      <img
+                        src="/images/apothecary-navarakizhi.jpg"
+                        alt="Warm herbal linen boluses, antique brass oil katori bowls, cardamom, turmeric, and misty Coorg greenery at Coorg Ayur Spa"
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="p-5 sm:p-6 bg-white flex items-center justify-between gap-4 border-t border-[#0F4A1E]/10">
+                      <div>
+                        <span className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#9A7135]">
+                          Authentic Ingredients
+                        </span>
+                        <p className="mt-1 font-serif text-xl text-[#18211A]">
+                          Fresh Botanical Oils, Herbs &amp; Coorg Spices
+                        </p>
+                      </div>
+                      <span className="shrink-0 px-3 py-1 rounded-full bg-[#DCE7DD]/70 text-[#0F4A1E] text-[10px] tracking-[0.16em] uppercase font-medium">
+                        Since Madikeri
+                      </span>
+                    </div>
+                  </div>
                 </MistReveal>
               </div>
             </div>

@@ -7,9 +7,9 @@ export interface PourChapter {
 }
 
 export const POUR_CHAPTERS: PourChapter[] = [
-  { id: 'hero', code: '01', label: 'Dhara Pour' },
-  { id: 'uruli-pond', code: '02', label: 'Uruli Pond' },
-  { id: 'rituals', code: '03', label: 'Eleven Rituals' },
+  { id: 'hero', code: '01', label: 'Home' },
+  { id: 'about', code: '02', label: 'About Us' },
+  { id: 'rituals', code: '03', label: 'Treatments' },
   { id: 'sanctuary', code: '04', label: 'Sanctuary' },
   { id: 'journal', code: '05', label: 'Coorg Journal' },
   { id: 'visit', code: '06', label: 'Madikeri Fort' },

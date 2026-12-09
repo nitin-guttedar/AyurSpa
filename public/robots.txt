@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://coorgayurspa.in/sitemap.xml
+Sitemap: https://www.coorgayurspa.com/sitemap.xml

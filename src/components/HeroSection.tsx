@@ -165,10 +165,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <button
         type="button"
         onClick={() =>
-          document.getElementById('uruli-pond')?.scrollIntoView({ behavior: 'smooth' })
+          document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })
         }
         className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center group cursor-pointer focus:outline-none"
-        aria-label="Scroll down to begin the golden oil pour"
+        aria-label="Scroll down to About Coorg Ayur Spa"
       >
         <span className="font-mono text-[9px] tracking-[0.3em] uppercase text-[#0F4A1E]/80 group-hover:text-[#0F4A1E] transition-colors">
           Scroll To Begin The Pour
