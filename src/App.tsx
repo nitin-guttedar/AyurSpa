@@ -214,7 +214,7 @@ export function App() {
         </section>
 
         <div className="bg-gradient-to-b from-[#FAF7F1] to-[#F2ECE1]">
-          <ShirodharaThreadDivider label="Twelve Official Treatments" />
+          <ShirodharaThreadDivider label="Twenty Curated Treatments" />
         </div>
 
         <TreatmentMenu onReserveTreatment={handleReserveTreatment} />

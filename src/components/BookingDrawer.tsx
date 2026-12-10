@@ -17,6 +17,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
   const [treatmentId, setTreatmentId] = useState(
     initialTreatmentId || OFFICIAL_TREATMENTS[0].id
   );
+  const [optionIndex, setOptionIndex] = useState(0);
   const [suiteType, setSuiteType] = useState<'Solo Suite' | 'Couples Twin Suite'>('Solo Suite');
   const [pressure, setPressure] = useState<'Whisper Soft' | 'Balanced' | 'Deep Grounding'>(
     'Balanced'
@@ -30,6 +31,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
   useEffect(() => {
     if (initialTreatmentId) {
       setTreatmentId(initialTreatmentId);
+      setOptionIndex(0);
     }
   }, [initialTreatmentId]);
 
@@ -47,10 +49,14 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
   const selectedTreatment =
     OFFICIAL_TREATMENTS.find((t) => t.id === treatmentId) ?? OFFICIAL_TREATMENTS[0];
 
+  const activeVariant = selectedTreatment.durationOptions?.[optionIndex];
+  const displayDuration = activeVariant?.duration ?? selectedTreatment.duration;
+  const displayPrice = activeVariant?.priceFormatted ?? selectedTreatment.priceFormatted;
+
   const summaryMessage = [
     `Namaste Coorg Ayur Spa (Madikeri),`,
     `I would like to book an appointment:`,
-    `• Treatment: ${selectedTreatment.name} (${selectedTreatment.duration} · ${selectedTreatment.priceFormatted})`,
+    `• Treatment: ${selectedTreatment.name} (${displayDuration} · ${displayPrice} + taxes)`,
     `• Suite: ${suiteType}`,
     `• Preferred Pressure: ${pressure}`,
     preferredDate ? `• Date: ${preferredDate}` : `• Date: Today / Flexible`,
@@ -90,7 +96,6 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
         className="fixed inset-0 bg-[#18211A]/45 backdrop-blur-sm transition-opacity"
       />
 
-      {/* data-lenis-prevent + overscroll-contain ensure drawer scrolls cleanly instead of page background */}
       <div
         data-lenis-prevent="true"
         className="relative z-10 w-full max-w-lg h-[100dvh] max-h-[100dvh] overflow-y-auto overscroll-contain bg-[#FAF7F1] border-l border-[#0F4A1E]/15 text-[#18211A] p-6 sm:p-8 flex flex-col justify-between shadow-2xl"
@@ -122,7 +127,6 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
             </p>
           </div>
 
-          {/* Selected Rate Pill */}
           <div className="mt-4 rounded-2xl bg-white border border-[#0F4A1E]/15 p-3.5 flex items-center justify-between gap-3">
             <div>
               <span className="block font-mono text-[9px] tracking-[0.2em] uppercase text-[#9A7135]">
@@ -134,10 +138,10 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
             </div>
             <div className="text-right shrink-0">
               <span className="block font-serif text-xl font-semibold text-[#0F4A1E]">
-                {selectedTreatment.priceFormatted}
+                {displayPrice}
               </span>
               <span className="block font-mono text-[10px] text-[#4A574D]">
-                {selectedTreatment.duration}
+                {displayDuration} · +Taxes
               </span>
             </div>
           </div>
@@ -159,7 +163,10 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
               <select
                 id="ritual-select"
                 value={treatmentId}
-                onChange={(e) => setTreatmentId(e.target.value)}
+                onChange={(e) => {
+                  setTreatmentId(e.target.value);
+                  setOptionIndex(0);
+                }}
                 className="w-full rounded-xl bg-white border border-[#0F4A1E]/18 focus:border-[#0F4A1E] px-4 py-3 text-sm text-[#18211A] outline-none shadow-sm"
               >
                 {OFFICIAL_TREATMENTS.map((t) => (
@@ -169,6 +176,30 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
                 ))}
               </select>
             </div>
+
+            {selectedTreatment.durationOptions && (
+              <div>
+                <span className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4A1E] font-medium mb-1.5">
+                  Choose Session Duration &amp; Tariff
+                </span>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {selectedTreatment.durationOptions.map((opt, idx) => (
+                    <button
+                      key={opt.duration}
+                      type="button"
+                      onClick={() => setOptionIndex(idx)}
+                      className={`py-2.5 px-3 rounded-xl text-xs font-medium border transition-colors cursor-pointer ${
+                        optionIndex === idx
+                          ? 'bg-[#0F4A1E] border-[#0F4A1E] text-white shadow-sm'
+                          : 'bg-white border-[#0F4A1E]/15 text-[#4A574D] hover:border-[#0F4A1E]/40'
+                      }`}
+                    >
+                      {opt.duration} · {opt.priceFormatted}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div>
               <span className="block font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4A1E] font-medium mb-1.5">
@@ -315,7 +346,7 @@ export const BookingDrawer: React.FC<BookingDrawerProps> = ({
         </div>
 
         <p className="mt-6 pt-4 border-t border-[#0F4A1E]/10 text-[11px] text-[#5B675E] text-center">
-          {SPA_CONTACT.email} · Ph: {SPA_CONTACT.phoneLandline} · Mob: {SPA_CONTACT.phoneMobileRaw}
+          {SPA_CONTACT.taxNote} · Ph: {SPA_CONTACT.phoneLandline} · Mob: {SPA_CONTACT.phoneMobileRaw}
         </p>
       </div>
     </div>

@@ -73,10 +73,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             <p className="mt-5 text-base sm:text-lg leading-relaxed text-[#424E45] font-light max-w-xl">
               Authentic Kerala Ayurvedic massage, golden{' '}
-              <strong className="font-medium text-[#18211A]">Shirodhara</strong> pours (₹1,500),{' '}
-              <strong className="font-medium text-[#18211A]">Coorg Coffee Scrub</strong> (₹2,500),{' '}
-              <strong className="font-medium text-[#18211A]">Elakizhi</strong> leaf boluses
-              (₹2,800), Swedish, Deep Tissue &amp; Aroma therapies right in central Madikeri.
+              <strong className="font-medium text-[#18211A]">Shirodhara</strong> (₹1,500),{' '}
+              <strong className="font-medium text-[#18211A]">Heritage Signature</strong> (₹2,500),{' '}
+              <strong className="font-medium text-[#18211A]">Honey, Citrus &amp; Coffee Scrubs</strong>{' '}
+              (₹1,500–₹2,500), <strong className="font-medium text-[#18211A]">Elakizhi</strong>{' '}
+              (₹2,800), and aromatic oil therapies in central Madikeri.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -94,7 +95,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={onExploreRituals}
                 className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white hover:bg-[#F2ECE1] border border-[#0F4A1E]/25 text-[#0F4A1E] text-xs tracking-[0.22em] uppercase font-medium transition-all duration-300 shadow-sm cursor-pointer"
               >
-                <span>View Prices &amp; 12 Therapies</span>
+                <span>View Prices &amp; 20 Therapies</span>
                 <ArrowDownRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
               </button>
             </div>
@@ -105,7 +106,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   ₹700 – ₹2,800
                 </span>
                 <span className="block text-[10px] tracking-[0.16em] uppercase text-[#4A574D] mt-0.5">
-                  12 Treatments
+                  20 Treatments
                 </span>
               </div>
               <div>
